@@ -39,6 +39,7 @@ Imports:
     MultiAssayExperiment,
     R.utils,
     stats,
+    tools,
     utils
 Suggests:
     DT,
@@ -52,8 +53,9 @@ Suggests:
     preprocessCore,
     knitr,
     rmarkdown,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    withr
 VignetteBuilder: knitr
 URL: https://github.com/epigenica/EpigenicR
 BugReports: https://github.com/epigenica/EpigenicR/issues
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.0

@@ -1,0 +1,19 @@
+# EpigenicR known-markers list
+#
+# One marker per line. Lines starting with '#' and blank lines are ignored.
+# This is the package's built-in default. To add, remove, or inspect markers
+# without editing package source, see known_markers()/add_known_marker()/
+# remove_known_marker()/reset_known_markers() in the EpigenicR package.
+H3K4me3
+H3K9me3
+H3K27me3
+H3K27ac
+H3K27me3
+H3K36me3
+H3K9ac
+H4K5ac
+H3K4ac
+5mC
+CXXC
+INPUT
+DNAme

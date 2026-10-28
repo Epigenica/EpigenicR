@@ -979,6 +979,44 @@ Note: `.prepare_bw_metadata()` and `.enrich_stats_summary_from_bw_metadata()` ar
 (unexported) helpers, reached here via `:::`. That's fine for a one-off manual fix like this,
 but they aren't part of the package's stable public API.
 
+### 15. Recognizing Non-Standard Marker Names
+
+BigWig filenames that follow the standard
+`<project>_<batch>_<marker>_<rerun>_<sample_id>_<replicate>.<genome>.<scaled|unscaled>.bw`
+convention have their marker read directly from position — no whitelist involved, any marker
+name works. For non-standard filenames, a fallback step substring-matches against a
+**known-markers list** before falling back further to a positional guess.
+
+That list is **not hardcoded in the package source** — it's user-editable and survives
+package reinstalls/updates, resolved in this order:
+
+1. `getOption("EpigenicR.known_markers_file")`, if set — an explicit path (e.g. one shared
+   file on a team drive).
+2. A per-user config file at `tools::R_user_dir("EpigenicR", "config")`, created
+   automatically (seeded from the package default) the first time it's needed.
+3. The package's built-in default, used only if the above are unavailable or empty.
+
+```r
+# See the active list and where it came from
+known_markers()
+attr(known_markers(), "source")
+
+# Add/remove without touching package source or waiting for a reinstall
+add_known_marker("H4K20me3")
+remove_known_marker("CXXC")
+
+# Restore the package default
+reset_known_markers()
+```
+
+The file itself is plain text, one marker per line (`#` for comments) — editable directly
+in any text editor, not just from R.
+
+**If a filename doesn't match anything**, `create_epk()` now warns loudly instead of
+silently guessing — e.g. a truncated marker like `K4me3` (missing the `H3` prefix) will no
+longer be silently accepted as the full marker name; the warning names the file and points
+at `add_known_marker()`/`known_markers()`.
+
 ---
 
 ## Function Reference
@@ -990,6 +1028,9 @@ but they aren't part of the package's stable public API.
 | `add_marker_to_epk()` | EPK creation | `epk`, `bw_files` or `pipeline_output_path`, `markers_to_include`, `markers_to_exclude`, `bigwig_scale`, `replicate_mode`, `overwrite` | Updated `EPK` with new assays |
 | `add_results_to_epk()` | Results loading | `epk`, `results_path` | Updated `EPK` with enrichment slots populated |
 | `remove_samples_from_epk()` | Sample management | `epk`, `samples` | Updated `EPK` with matching samples removed from every slot |
+| `known_markers()` | Marker config | — | Active known-markers list + source |
+| `add_known_marker()` / `remove_known_marker()` | Marker config | `marker` | Updated known-markers list |
+| `reset_known_markers()` | Marker config | — | Known-markers list restored to package default |
 | `create_metadata_df()` | Metadata | `bw_files` or `map_id_vector` | Tibble: project_id, batch, marker, sample_id, replicate, … |
 | `extract_marker_names()` | Metadata | `id`, `markers` | Character vector of marker names |
 | `plot_qc_stats()` | QC | `data` or `epk`, `stats`, `engine`, `sample_labeling`, `ncol` | `ggplot` or `plotly` figure |

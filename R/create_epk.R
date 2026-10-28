@@ -996,11 +996,10 @@ create_epk <- function(
     stringsAsFactors = FALSE
   )
 
-  # Define known markers (can be extended)
-  known_markers <- c(
-    "H3K4me3", "H3K9me3", "H3K27me3", "H3K27ac",
-    "5mC", "CXXC", "INPUT"
-  )
+  # Known markers for the substring-match fallback below. User-editable and
+  # persists across reinstalls -- see known_markers()/add_known_marker() in
+  # R/known_markers.R rather than hardcoding entries here.
+  known_markers <- .resolve_known_markers()
 
   for (i in seq_along(bw_files)) {
     filename <- basename(bw_files[i])
@@ -1035,9 +1034,20 @@ create_epk <- function(
     }
 
     # Fallback: infer marker as the second underscore-delimited token.
-    # For {project}_{marker}_{sample}_{replicate} style names this is correct.
+    # For {project}_{marker}_{sample}_{replicate} style names this is correct,
+    # but it is a positional guess, not a real match -- warn loudly, since a
+    # silently wrong guess here (e.g. "K4me3" guessed as a full marker name
+    # when the intended value was "H3K4me3") is worse than a visible one.
     if (is.na(metadata$marker[i]) && grepl("^[^_]+_[^_]+_", filename)) {
       metadata$marker[i] <- sub("^[^_]+_([^_]+)_.*$", "\\1", filename)
+      warning(
+        "Could not match a known marker in filename: ", filename,
+        "\n  Guessed marker = '", metadata$marker[i], "' from filename position, ",
+        "not from a known-marker match. If this is wrong, add the correct ",
+        "marker name with add_known_marker('", metadata$marker[i], "') or ",
+        "check the current list with known_markers().",
+        call. = FALSE
+      )
     }
 
     # Extract sample_id: prefer SAMPLE-XXXX pattern, then the token immediately
