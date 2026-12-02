@@ -21,5 +21,10 @@ Useful links:
 \author{
 \strong{Maintainer}: Nima Rafati \email{nima.rafati@epigenica.org}
 
+Authors:
+\itemize{
+  \item Nima Rafati \email{nima.rafati@epigenica.org}
+}
+
 }
 \keyword{internal}

@@ -32,25 +32,25 @@ square named matrix nested inside \code{epk$enrichment_results} and
 \details{
 \strong{What gets checked where:}
 \itemize{
-\item \code{epk$mse}: subset via \code{MultiAssayExperiment}'s own
-primary-based \code{[} method, so every experiment, \code{colData}, and
-\code{sampleMap} stay consistent. Samples not found in
-\code{colData(epk$mse)} are skipped with a warning.
-\item \code{epk$enrichment_results} / \code{epk$derived}: walked
-recursively. Any data frame with a column literally named
-\code{sample} has matching rows dropped; any matrix with row/column
-names has the matching row \emph{and} column dropped (for sample x
-sample correlation matrices). Anything else (including \code{NULL}
-slots) is left untouched.
-\item \code{epk$tables$stats_summary}: rows filtered by the
-\code{sample_id_rep} column only — \emph{not} \code{sample_id}. If a
-row's \code{sample_id_rep} uses yet another naming variant than what
-you pass to \code{samples}, it will not be removed; filter
-\code{epk$tables$stats_summary} by \code{sample_id} directly for that
-case.
-\item \code{epk$tables$sample_metadata}: keyed by base \code{sample_id}
-(no replicate suffix). A row is only dropped once none of its
-replicate columns remain in \code{epk$mse} after removal.
+  \item \code{epk$mse}: subset via \code{MultiAssayExperiment}'s own
+    primary-based \code{[} method, so every experiment, \code{colData}, and
+    \code{sampleMap} stay consistent. Samples not found in
+    \code{colData(epk$mse)} are skipped with a warning.
+  \item \code{epk$enrichment_results} / \code{epk$derived}: walked
+    recursively. Any data frame with a column literally named
+    \code{sample} has matching rows dropped; any matrix with row/column
+    names has the matching row \emph{and} column dropped (for sample x
+    sample correlation matrices). Anything else (including \code{NULL}
+    slots) is left untouched.
+  \item \code{epk$tables$stats_summary}: rows filtered by the
+    \code{sample_id_rep} column only — \emph{not} \code{sample_id}. If a
+    row's \code{sample_id_rep} uses yet another naming variant than what
+    you pass to \code{samples}, it will not be removed; filter
+    \code{epk$tables$stats_summary} by \code{sample_id} directly for that
+    case.
+  \item \code{epk$tables$sample_metadata}: keyed by base \code{sample_id}
+    (no replicate suffix). A row is only dropped once none of its
+    replicate columns remain in \code{epk$mse} after removal.
 }
 
 \strong{Known gotcha — digit-leading sample IDs:} purely numeric
