@@ -174,7 +174,7 @@ plot_fragment_distribution <- function(
     ggplot2::labs(
       x = "Libraries ranked by unique fragments (high to low)",
       y = paste0(unique_fragments_col, " (log10)"),
-      title = "Library complexity QC — unique fragments per sample",
+      title = "Library complexity QC \u2014 unique fragments per sample",
       subtitle = "Thresholds are relative to each marker's own median"
     ) +
     ggplot2::theme_minimal(base_size = 12) +

@@ -222,7 +222,7 @@ Now that you have created an EPK object using the toy dataset, it's helpful to e
 
 A pre-generated EPK object is included with the EpigenicR package and is available after installation. You can dynamically locate its file path and load it using:
 ```r
-epk <- readRDS(file.path(find.package("EpigenicR"), "data", "project.epk.rds"))
+epk <- readRDS(system.file("extdata", "project.epk.rds", package = "EpigenicR"))
 ```
 Once you load the EPK you can type `epk` in the console and you will get the following
 ```r

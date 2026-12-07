@@ -25,7 +25,7 @@ bw_files <- c(
  )
  create_metadata_df(bw_files = bw_files)
  }
- #  # A tibble: 2 × 8
+ #  # A tibble: 2 x 8
  #  bw_file                                      project_id batch   marker   rerun_id sample_id
  #  <chr>                                        <chr>      <chr>   <chr>    <chr>     <chr>
  #1 /path/to/project1_batch1_H3K4me3_rerun_sa… project1    batch1  H3K4me3  rerun     sample1

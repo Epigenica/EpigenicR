@@ -774,7 +774,7 @@ download_chromhmm_annotations <- function(
 #'  )
 #'  create_metadata_df(bw_files = bw_files)
 #'  }
-#'  #  # A tibble: 2 × 8
+#'  #  # A tibble: 2 x 8
 #'  #  bw_file                                      project_id batch   marker   rerun_id sample_id
 #'  #  <chr>                                        <chr>      <chr>   <chr>    <chr>     <chr>
 #'  #1 /path/to/project1_batch1_H3K4me3_rerun_sa… project1    batch1  H3K4me3  rerun     sample1
@@ -1035,7 +1035,7 @@ print.EPK <- function(x, ...) {
     for (nm in names(exps)) {
       se <- exps[[nm]]
       cat(sprintf(
-        "  - %s: %d features × %d samples, %d assays\n",
+        "  - %s: %d features \u00d7 %d samples, %d assays\n",
         nm, nrow(se), ncol(se), length(SummarizedExperiment::assays(se))
       ))
     }
@@ -1047,7 +1047,7 @@ print.EPK <- function(x, ...) {
     for (nm in names(x$tables)) {
       obj <- x$tables[[nm]]
       if (is.data.frame(obj)) {
-        cat(sprintf("  - %s: %d rows × %d cols\n", nm, nrow(obj), ncol(obj)))
+        cat(sprintf("  - %s: %d rows \u00d7 %d cols\n", nm, nrow(obj), ncol(obj)))
       } else if (!is.null(obj)) {
         cat(sprintf("  - %s: <%s>\n", nm, class(obj)[1]))
       }
@@ -1075,7 +1075,7 @@ print.EPK <- function(x, ...) {
     for (nm in names(x$annotation)) {
       obj <- x$annotation[[nm]]
       if (is.data.frame(obj)) {
-        cat(sprintf("  - %s: %d rows × %d cols\n", nm, nrow(obj), ncol(obj)))
+        cat(sprintf("  - %s: %d rows \u00d7 %d cols\n", nm, nrow(obj), ncol(obj)))
       } else if (!is.null(obj)) {
         cat(sprintf("  - %s: <%s>\n", nm, class(obj)[1]))
       }
@@ -1375,7 +1375,7 @@ heatmap_cor_marker <- function(epk, exp_name, marker) {
       cluster_columns = TRUE,
       show_row_names = TRUE,
       show_column_names = TRUE,
-      column_title = paste0("Sample–sample correlation, ", exp_name, ": ", m),
+      column_title = paste0("Sample\u2013sample correlation, ", exp_name, ": ", m),
       heatmap_legend_param = list(title = "Correlation")
     )
   }

@@ -1,3 +1,17 @@
+# EpigenicR 1.1.1
+
+Maintenance release; no changes to function behaviour or signatures.
+
+* `R CMD check` now passes without errors (was 1 error, 6 warnings).
+* Example EPK object moved from `data/` to `inst/extdata/`; load it with
+  `readRDS(system.file("extdata", "project.epk.rds", package = "EpigenicR"))`.
+* Documented `create_epk(label_by)` and `interactive_heatmap_chromhmm(show_pooled)`;
+  fixed broken and mis-attached examples; removed template `hello.Rd`.
+* `DESCRIPTION`: declare `IRanges`, `GenomeInfoDb`, `rtracklayer`, `methods`
+  (Imports) and `circlize` (Suggests), which were already used.
+* Non-ASCII characters in code replaced with Unicode escapes (output unchanged).
+* Maintainer email updated.
+
 # EpigenicR 1.1.0
 
 ## New functions

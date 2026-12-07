@@ -166,9 +166,9 @@ plot_enrichment_interactive <- function(
 
     if (identical(plot_title, "Enrichment Profile")) {
       plot_title <- if (!is.null(second_marker)) {
-        paste0(marker, " vs ", second_marker, " — ", loci)
+        paste0(marker, " vs ", second_marker, " \u2014 ", loci)
       } else {
-        paste0(marker, " — ", loci)
+        paste0(marker, " \u2014 ", loci)
       }
     }
   } else if (!is.null(second_marker)) {

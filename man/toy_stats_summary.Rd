@@ -11,6 +11,10 @@ A data frame with QC metrics including:
   \item{sample_id}{Sample identifier}
   \item{marker}{Epigenetic marker}
   \item{replicate}{Replicate identifier}
+  \item{condition}{Condition or project label}
+  \item{library}{Library identifier}
+  \item{barcode}{Sample barcode}
+  \item{reference}{Reference genome (e.g. hg38)}
   \item{raw_demultiplexed}{Total raw reads after demultiplexing}
   \item{raw_mapped}{Total mapped reads}
   \item{mapq_mapped}{Reads with mapping quality filter}
