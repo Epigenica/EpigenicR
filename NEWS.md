@@ -1,3 +1,25 @@
+# EpigenicR 1.1.0
+
+## New functions
+
+* `build_genomic_feature_sets()`: build genomic feature sets (e.g. promoters, UTRs, gene bodies) from a GTF, with `gene_id`/`gene_name` per region (Zoe Dellosso).
+* `plot_features_stacked_bar()`: stacked bar plot of signal across genomic features (Zoe Dellosso).
+* `plot_features_barplot()` and `plot_fragment_distribution()`: feature and library-complexity QC plots.
+* `remove_samples_from_epk()`: drop samples from every slot of an EPK object.
+* `resolve_bw_profile_files()`: shared BigWig filter (marker + INPUT, replicate type, scaling) used by `run_chromhmm_histone()` / `run_chromhmm_methylation()`, also usable before `run_bw_profile()`.
+* `known_markers()`, `add_known_marker()`, `remove_known_marker()`, `reset_known_markers()`: user-editable list of known marker names, kept across reinstalls.
+
+## Changes
+
+* `plot_enrichment_interactive()` gains a `second_marker` overlay.
+* `create_epk()` uses the known-markers list and now warns when a marker can only be guessed from its position in the filename.
+* `dispatch_jobs()` is documented as a general worker pool; log messages use the `[dispatch]` prefix instead of `[chromHMM]`.
+* `R/chromhmm_helpers.R` split into `bw_profile.R`, `chromhmm_helpers.R` and `dispatch_jobs.R`. No function signatures changed.
+
+## Authors
+
+* Zoe Dellosso, Alexander Renlund and Violeta de Anca Prado added as package authors.
+
 # EpigenicR 0.1.0
 
 ## Initial Release (2026-03-06)
