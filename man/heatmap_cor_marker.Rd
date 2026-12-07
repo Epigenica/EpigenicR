@@ -20,10 +20,12 @@ A ComplexHeatmap::Heatmap object (single marker) or a list of Heatmap objects (m
 Plot a correlation heatmap for one or more markers in an EPK experiment
 }
 \examples{
+\dontrun{
 # Compute correlations first:
 epk <- compute_all_cor(epk, exp_name = "genes")
 # Plot heatmap for a single marker
 heatmap_cor_marker(epk, exp_name = "genes", marker = "H3K4me3")
 # Plot heatmaps for multiple markers
 heatmap_cor_marker(epk, exp_name = "genes", marker = c("5mC", "CXXC"))
+}
 }

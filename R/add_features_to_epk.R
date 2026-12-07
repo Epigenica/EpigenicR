@@ -1,44 +1,44 @@
 #' Add new feature experiments to an existing EPK object
 #'
-#' Convenience wrapper to extend an existing \\code{EPK} object with one or more
-#' new feature experiments in \\code{mse}. Internally, this function builds the new
-#' experiments using \\code{create_epk()} and merges them into the existing object.
+#' Convenience wrapper to extend an existing \code{EPK} object with one or more
+#' new feature experiments in \code{mse}. Internally, this function builds the new
+#' experiments using \code{create_epk()} and merges them into the existing object.
 #'
-#' @param epk Existing \\code{EPK} object.
-#' @param annotations Either a \\code{GRanges} object, path to a BED file, data frame,
+#' @param epk Existing \code{EPK} object.
+#' @param annotations Either a \code{GRanges} object, path to a BED file, data frame,
 #'   or a named list of such objects/paths for multiple feature sets.
 #' @param pipeline_output_path Character path to pipeline output directory (path mode).
 #' @param bw_files Character vector of BigWig file paths (explicit mode).
 #' @param stats_summary Optional data frame with QC statistics. If not provided in
-#'   explicit mode and available in \\code{epk$tables$stats_summary}, that table is used.
-#' @param sample_metadata Optional data frame with columns \\code{marker}, \\code{sample_id},
-#'   and \\code{replicate}. Metadata can be derived from \\code{bw_files} when filenames
+#'   explicit mode and available in \code{epk$tables$stats_summary}, that table is used.
+#' @param sample_metadata Optional data frame with columns \code{marker}, \code{sample_id},
+#'   and \code{replicate}. Metadata can be derived from \code{bw_files} when filenames
 #'   follow the expected convention, or provided explicitly by the user for non-standard
-#'   naming. An optional \\code{bw_file} column can be supplied for filename-based matching.
-#'   See \\code{create_epk()} for details.
-#' @param genome Character; genome version passed to \\code{create_epk()}.
+#'   naming. An optional \code{bw_file} column can be supplied for filename-based matching.
+#'   See \code{create_epk()} for details.
+#' @param genome Character; genome version passed to \code{create_epk()}.
 #' @param markers_to_exclude Character vector of marker names to skip.
-#'   Default \\code{c("INPUT")}; matching is exact and case-sensitive. To
-#'   include \\code{INPUT} as its own assay, set
-#'   \\code{markers_to_exclude = character(0)}.
+#'   Default \code{c("INPUT")}; matching is exact and case-sensitive. To
+#'   include \code{INPUT} as its own assay, set
+#'   \code{markers_to_exclude = character(0)}.
 #' @param experiment_names Optional character vector naming added experiments.
-#' @param overwrite Logical; if \\code{FALSE} (default), stop when experiment names
-#'   already exist in \\code{epk$mse}. If \\code{TRUE}, replace existing experiments.
+#' @param overwrite Logical; if \code{FALSE} (default), stop when experiment names
+#'   already exist in \code{epk$mse}. If \code{TRUE}, replace existing experiments.
 #' @param bigwig_scale Character; which scaling tier to load. One of
-#'   \\code{"unscaled"}, \\code{"scaled"}, or \\code{"both"} (default \\code{"both"}).
-#'   Passed to \\code{create_epk()}.
+#'   \code{"unscaled"}, \code{"scaled"}, or \code{"both"} (default \code{"both"}).
+#'   Passed to \code{create_epk()}.
 #' @param replicate_mode Character; which replicates to include. One of
-#'   \\code{"all"} (default), \\code{"pooled"}, or \\code{"replicates"}.
-#'   Passed to \\code{create_epk()}.
+#'   \code{"all"} (default), \code{"pooled"}, or \code{"replicates"}.
+#'   Passed to \code{create_epk()}.
 #' @param scaling_info_file Character; optional path to a scaling info CSV used
-#'   to attach MSR values. Passed to \\code{create_epk()}.
-#' @param label_by Character; how to label samples. One of \\code{"sample_id"}
-#'   (default) or \\code{"sample_id_batch"}. Passed to \\code{create_epk()}.
+#'   to attach MSR values. Passed to \code{create_epk()}.
+#' @param label_by Character; how to label samples. One of \code{"sample_id"}
+#'   (default) or \code{"sample_id_batch"}. Passed to \code{create_epk()}.
 #'
-#' @return Updated \\code{EPK} object with added/replaced experiments in \\code{mse}.
+#' @return Updated \code{EPK} object with added/replaced experiments in \code{mse}.
 #'
 #' @examples
-#' \\dontrun{
+#' \dontrun{
 #' toy_dir <- system.file("extdata", "toy_dataset", package = "EpigenicR")
 #' data(toy_genes)
 #' epk <- create_epk(pipeline_output_path = toy_dir, annotations = toy_genes)

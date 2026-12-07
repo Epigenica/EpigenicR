@@ -82,6 +82,12 @@ otherwise rows are matched by order. Default: \code{NULL} (auto-extract).}
 \code{scalinginfo.txt}) containing at least \code{map_id} and \code{msr}
 columns. If provided, this file is used in preference to auto-discovery
 from \code{pipeline_output_path}. Default: \code{NULL}.}
+
+\item{label_by}{Character; how to label samples (assay columns). One of
+\code{"sample_id"} (default) or \code{"sample_id_batch"}, which appends
+the batch (e.g. \code{"P-3_A1"}). Use \code{"sample_id_batch"} when the
+same sample appears in more than one batch. Remaining duplicates are
+disambiguated by replicate.}
 }
 \value{
 An \code{EPK} object (S3 class) with slots:

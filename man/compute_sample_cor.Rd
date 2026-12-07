@@ -19,3 +19,11 @@ The EPK object with a new slot epk$derived$sample_cor containing the correlation
 \description{
 Compute sample–sample correlations for all experiments in an EPK object
 }
+\examples{
+\dontrun{
+# Compute and add sample correlations for all experiments
+epk <- compute_sample_cor(epk, method = "pearson", transform = "none")
+# Access correlations:
+# epk$derived$sample_cor
+}
+}

@@ -27,8 +27,10 @@ The EPK object with a new slot epk$derived$all_cor containing the correlations f
 Compute sample–sample correlations for all assays in a specified experiment of an EPK object
 }
 \examples{
+\dontrun{
 # Compute and add all correlations for a specific experiment
 epk <- compute_all_cor(epk, exp_name = "genes", method = "pearson", transform = "none")
 # Access correlations:
 # epk$derived$all_cor[["genes"]]
+}
 }

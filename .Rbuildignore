@@ -11,3 +11,10 @@
 ^pkgdown$
 ^\.DS_Store$
 ^\.vscode$
+^\.claude$
+^tmp$
+^project_template_files$
+^data/.*\.bed$
+^data/.*\.gtf$
+^data/chromHmm_annotations$
+^data/enrichment_results$

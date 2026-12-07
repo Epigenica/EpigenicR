@@ -31,7 +31,9 @@ Plots density distributions of beta values (raw, quantile-normalized, or both)
 for a given feature in an EPK object. Facets by normalization method if both.
 }
 \examples{
+\dontrun{
 # Assuming you have an EPK object named epk
 plot_beta_density(epk, feature = "cpg_islands", method = "both")
 plot_beta_density(epk, feature = "genes", method = "raw")
+}
 }

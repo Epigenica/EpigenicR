@@ -16,6 +16,10 @@ interactive_heatmap_chromhmm(epk, marker, chromhmm_ref, show_pooled = FALSE)
 \code{epk$enrichment_results$chromatin_states}. Corresponds to the
 ChromHMM reference BED filename (without \code{.bed}), e.g.
 \code{"E107_15_coreMarks_hg38lift_mnemonics"}.}
+
+\item{show_pooled}{Logical; if \code{FALSE} (default), samples whose label
+contains \code{"pooled"} are dropped and only individual replicates are
+shown. Set to \code{TRUE} to include pooled samples.}
 }
 \value{
 A \code{plotly} htmlwidget heatmap.

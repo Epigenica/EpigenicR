@@ -10,6 +10,9 @@
 #'   \code{epk$enrichment_results$chromatin_states}. Corresponds to the
 #'   ChromHMM reference BED filename (without \code{.bed}), e.g.
 #'   \code{"E107_15_coreMarks_hg38lift_mnemonics"}.
+#' @param show_pooled Logical; if \code{FALSE} (default), samples whose label
+#'   contains \code{"pooled"} are dropped and only individual replicates are
+#'   shown. Set to \code{TRUE} to include pooled samples.
 #'
 #' @return A \code{plotly} htmlwidget heatmap.
 #'

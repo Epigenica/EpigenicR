@@ -11,9 +11,11 @@
 #' @return A ggplot object (density plot, faceted if both).
 ## Example usage:
 #' @examples
+#' \dontrun{
 #' # Assuming you have an EPK object named epk
 #' plot_beta_density(epk, feature = "cpg_islands", method = "both")
 #' plot_beta_density(epk, feature = "genes", method = "raw")
+#' }
 #' @export
 plot_beta_density <- function(epk,
                               feature = "cpg_islands",
@@ -59,12 +61,6 @@ plot_beta_density <- function(epk,
 #' @param id A character string representing the sample ID.
 #' @param markers A vector of marker names to search for within the sample ID.
 #' @return A character vector containing the extracted marker names.
-## Example usage:
-#' @examples
-#' # Compute and add sample correlations for all experiments
-#' epk <- compute_sample_cor(epk, method = "pearson", transform = "none")
-#' # Access correlations:
-#' # epk$derived$sample_cor
 #' @export
 #' @examples
 #' id <- "Sample1_H3K4me3_Rep1"
@@ -1114,6 +1110,13 @@ print.EPK <- function(x, ...) {
 #' @param method Correlation method. One of "pearson" or "spearman".
 #' @param transform Optional transformation applied before correlation.
 #' @return The EPK object with a new slot epk$derived$sample_cor containing the correlations.
+#' @examples
+#' \dontrun{
+#' # Compute and add sample correlations for all experiments
+#' epk <- compute_sample_cor(epk, method = "pearson", transform = "none")
+#' # Access correlations:
+#' # epk$derived$sample_cor
+#' }
 #' @export
 compute_sample_cor <- function(epk, method = "pearson", transform = c("none", "log1p")) {
   transform <- match.arg(transform)
@@ -1147,10 +1150,12 @@ compute_sample_cor <- function(epk, method = "pearson", transform = c("none", "l
 #' @param transform Optional transformation applied before correlation.
 #' @return The EPK object with a new slot epk$derived$all_cor containing the correlations for the specified experiment.
 #' @examples
+#' \dontrun{
 #' # Compute and add all correlations for a specific experiment
 #' epk <- compute_all_cor(epk, exp_name = "genes", method = "pearson", transform = "none")
 #' # Access correlations:
 #' # epk$derived$all_cor[["genes"]]
+#' }
 #' @export
 compute_all_cor <- function(epk, exp_name, method = "pearson", transform = c("none", "log1p")) {
   transform <- match.arg(transform)
@@ -1337,12 +1342,14 @@ calculate_beta_val <- function(epk,
 #' @param marker Name or vector of marker(s)/assay(s) (e.g. "H3K4me3" or c("5mC", "CXXC")).
 #' @return A ComplexHeatmap::Heatmap object (single marker) or a list of Heatmap objects (multiple markers).
 #' @examples
+#' \dontrun{
 #' # Compute correlations first:
 #' epk <- compute_all_cor(epk, exp_name = "genes")
 #' # Plot heatmap for a single marker
 #' heatmap_cor_marker(epk, exp_name = "genes", marker = "H3K4me3")
 #' # Plot heatmaps for multiple markers
 #' heatmap_cor_marker(epk, exp_name = "genes", marker = c("5mC", "CXXC"))
+#' }
 #' @export
 heatmap_cor_marker <- function(epk, exp_name, marker) {
   # Helper for a single marker
