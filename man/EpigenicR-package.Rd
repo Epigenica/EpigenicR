@@ -19,11 +19,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Nima Rafati \email{nima.rafati@epigenica.org}
+\strong{Maintainer}: Nima Rafati \email{nima.rafati@epigenica.se}
 
 Authors:
 \itemize{
-  \item Nima Rafati \email{nima.rafati@epigenica.org}
+  \item Nima Rafati \email{nima.rafati@epigenica.se}
   \item Zoe Dellosso
   \item Alexander Renlund
   \item Violeta de Anca Prado
