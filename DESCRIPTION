@@ -4,10 +4,14 @@ Title: Tools for Epigenomic Data Analysis and Visualization
 Version: 1.0.2
 Authors@R: c(
     person(
-      "Nima Rafati",
+      given = "Nima",
+      family = "Rafati",
       email = "nima.rafati@epigenica.org",
       role = c("aut", "cre")
-    )
+    ),
+    person(given = "Zoe", family = "Dellosso", role = "aut"),
+    person(given = "Alexander", family = "Renlund", role = "aut"),
+    person(given = "Violeta", family = "de Anca Prado", role = "aut")
   )
 Description: Provides tools for processing, analyzing, and visualizing 
     epigenomic data from ChIP-seq, methylation, and chromatin state experiments.

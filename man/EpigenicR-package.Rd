@@ -24,6 +24,9 @@ Useful links:
 Authors:
 \itemize{
   \item Nima Rafati \email{nima.rafati@epigenica.org}
+  \item Zoe Dellosso
+  \item Alexander Renlund
+  \item Violeta de Anca Prado
 }
 
 }
